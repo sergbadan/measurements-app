@@ -416,3 +416,29 @@ td:last-child {
 .delete-button:hover {
     background: rgba(128, 128, 128, 0.2);
 }
+
+@media (max-width: 500px) {
+
+    #measurements-table-element.actions-enabled {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    #measurements-table-element.actions-enabled th:first-child,
+    #measurements-table-element.actions-enabled td:first-child {
+        width: 36%;
+        white-space: nowrap;
+    }
+
+    #measurements-table-element.actions-enabled th:last-child,
+    #measurements-table-element.actions-enabled td:last-child {
+        width: 20%;
+        white-space: nowrap;
+    }
+
+    #measurements-table-element.actions-enabled th,
+    #measurements-table-element.actions-enabled td {
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+}

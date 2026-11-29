@@ -159,7 +159,7 @@ app.innerHTML = `
         <span id="switch-status" class="switch-status">Off</span>
     </label>
                 <div class="table-container">
-                    <table>
+                    <table id="measurements-table-element">
                         <thead>
                             <tr>
                                 <th>${t('date')}</th>
@@ -518,6 +518,8 @@ dateInput.value =
 function updateActionVisibility() {
 
     const showActions = showActionsToggle.checked;
+    const measurementsTable = document.getElementById('measurements-table-element');
+    measurementsTable.classList.toggle('actions-enabled', showActions);
 
     actionsHeader.hidden = !showActions;
 
@@ -927,7 +929,7 @@ function resetForm() {
     editingId = null;
 
     formTitle.textContent =
-       `${t('addMeasurement')}`;
+        `${t('addMeasurement')}`;
 
     saveButton.textContent =
         `${t('save')}`;
