@@ -582,16 +582,20 @@ async function loadMeasurements() {
         type="button"
         class="action-button edit-button"
         data-id="${measurement.id}"
+        aria-label="${t('edit')}"
+        title="${t('edit')}"
     >
-        ${t('edit')}
+        ✏️
     </button>
 
     <button
         type="button"
         class="action-button delete-button"
         data-id="${measurement.id}"
+        aria-label="${t('delete')}"
+        title="${t('delete')}"
     >
-        ${t('delete')}
+        🗑️
     </button>
 </td>
 
