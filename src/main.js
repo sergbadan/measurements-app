@@ -51,7 +51,7 @@ app.innerHTML = `
                 </select>
             </h1>
             <p class="subtitle">
-                Track your weight and waist
+                ${t('appSubTitle')}
                 <span class="app-version">v. ${appVersion}</span>
             </p>
         </header>

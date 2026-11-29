@@ -1,5 +1,6 @@
 export default {
     appTitle: 'Мои измерения',
+	appSubTitle: 'Отслеживайте свой вес и талию',
 
     measurements: 'Измерения',
     charts: 'Графики',
@@ -8,7 +9,7 @@ export default {
 	showEditDeleteButtnons: 'Показать кнопки Редактировать/Удалить',
     date: 'Дата',
     weight: 'Вес (кг)',
-    waist: 'Обхват талии (см)',
+    waist: 'Талия (см)',
 
     addMeasurement: 'Добавить измерение',
     editMeasurement: 'Редактировать измерение',

@@ -1,5 +1,6 @@
 export default {
     appTitle: 'My Measurements',
+	appSubTitle: 'Track your weight and waist',
 
     measurements: 'Measurements',
     charts: 'Charts',

@@ -1,5 +1,6 @@
 export default {
     appTitle: 'Moje pomiary',
+	appSubTitle: 'Śledź swoją wagę i talię',
 
     measurements: 'Pomiary',
     charts: 'Wykresy',
@@ -8,7 +9,7 @@ export default {
 	showEditDeleteButtnons: 'Pokaż przyciski Edytuj/Usuń',
     date: 'Data',
     weight: 'Waga (kg)',
-    waist: 'Obwód talii (cm)',
+    waist: 'Talia (cm)',
 
     addMeasurement: 'Dodaj pomiar',
     editMeasurement: 'Edytuj pomiar',
