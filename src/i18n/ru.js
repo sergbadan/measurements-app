@@ -24,9 +24,7 @@ export default {
 	turnedOn: 'Вкл.',
 	turnedOff: 'Выкл.',
 
-    exportJSON: 'Экспорт JSON',
     exportCSV: 'Экспорт CSV',
-    importJSON: 'Импорт JSON',
     importCSV: 'Импорт CSV',
 
     trends: 'Динамика',
@@ -37,6 +35,8 @@ export default {
     lastYear: 'Крайний год',
     allData: 'Все данные',
     customPeriod: 'Свой период',
+	forwardFill: 'Предыдущее значение',
+	from: 'из',
 	
 	enterAtLeastOne: 'Введите хотя бы одно значение: вес или обхват талии.',
 	invalidMeasurements: 'Значения должны быть неотрицательными числами.',

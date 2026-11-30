@@ -24,9 +24,7 @@ export default {
 	turnedOn: 'Wł.',
 	turnedOff: 'Wył.',
 
-    exportJSON: 'Eksportuj JSON',
     exportCSV: 'Eksportuj CSV',
-    importJSON: 'Importuj JSON',
     importCSV: 'Importuj CSV',
 	
     trends: 'Trends',
@@ -37,6 +35,8 @@ export default {
     lastYear: 'Ostatni rok',
     allData: 'Wszystkie dane',
     customPeriod: 'Własny okres',
+	forwardFill: 'Wartość przeniesiona',
+	from: 'od',
 	
 	enterAtLeastOne: 'Wprowadź co najmniej jeden pomiar: wagę lub obwód talii.',
 	invalidMeasurements: 'Pomiary muszą być liczbami nieujemnymi.',

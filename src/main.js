@@ -245,12 +245,13 @@ app.innerHTML = `
                 </p>
 
                 <div class="data-actions">
-
+                
                     <button
                         type="button"
-                        id="export-button"
+                        id="import-csv-button"
+                        class="secondary-button"
                     >
-                        ${t('exportJSON')}
+                        ${t('importCSV')}
                     </button>
 
                     <button
@@ -260,29 +261,6 @@ app.innerHTML = `
                     >
                         ${t('exportCSV')}
                     </button>
-
-                    <button
-                        type="button"
-                        id="import-button"
-                        class="secondary-button"
-                    >
-                        ${t('importJSON')}
-                    </button>
-
-                    <button
-                        type="button"
-                        id="import-csv-button"
-                        class="secondary-button"
-                    >
-                        ${t('importCSV')}
-                    </button>
-
-                    <input
-                        type="file"
-                        id="import-file"
-                        accept=".json,application/json"
-                        hidden
-                    >
 
                     <input
                         type="file"
@@ -413,10 +391,6 @@ const switchStatus = document.querySelector('#switch-status');
 const formTitle = document.querySelector('#form-title');
 const saveButton = document.querySelector('#save-button');
 const cancelButton = document.querySelector('#cancel-button');
-
-const exportButton = document.querySelector('#export-button');
-const importButton = document.querySelector('#import-button');
-const importFile = document.querySelector('#import-file');
 
 const exportCsvButton =
     document.querySelector('#export-csv-button');
@@ -839,13 +813,13 @@ function updateChart(measurements) {
                             if (context.datasetIndex === 0) {
 
                                 if (weightForwardFilled[index]) {
-                                    return `Forward Fill (from ${weightSourceDates[index]})`;
+                                    return `${t('forwardFill')} (${t('from')} ${weightSourceDates[index]})`;
                                 }
 
                             } else if (context.datasetIndex === 1) {
 
                                 if (waistForwardFilled[index]) {
-                                    return `Forward Fill (from ${waistSourceDates[index]})`;
+                                    return `${t('forwardFill')} (${t('from')} ${waistSourceDates[index]})`;
                                 }
 
                             }
@@ -1208,21 +1182,6 @@ function downloadTextFile(contents, mimeType, filename) {
 }
 
 
-// JSON Export
-async function exportData() {
-    const measurements = await db.measurements.toArray();
-    const data = {
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        measurements
-    };
-
-    const filename = `measurements-${new Date().toISOString().split('T')[0]}.json`;
-    downloadTextFile(JSON.stringify(data, null, 2), 'application/json', filename);
-    await setCurrentBaseline('JSON export');
-}
-
-
 // Import parsing and conflict review
 
 function validDate(value) {
@@ -1273,22 +1232,6 @@ function normalizeImportedRecord(record, rowNumber) {
             sourceRow: rowNumber
         }
     };
-}
-
-function parseJsonImport(text) {
-    const data = JSON.parse(text);
-    if (!data || !Array.isArray(data.measurements)) {
-        throw new Error('Invalid JSON file: expected a measurements array.');
-    }
-
-    const records = [];
-    const errors = [];
-    data.measurements.forEach((item, index) => {
-        const result = normalizeImportedRecord(item, index + 1);
-        if (result.record) records.push(result.record);
-        else errors.push(result.error);
-    });
-    return { records, errors };
 }
 
 function parseCsvImport(text) {
@@ -1582,16 +1525,6 @@ importReviewOverlay.addEventListener('click', event => {
     if (event.target === importReviewOverlay) cancelImportReview();
 });
 
-async function importData(file) {
-    try {
-        const { records, errors } = parseJsonImport(await file.text());
-        await prepareImport(records, errors, 'JSON');
-    } catch (error) {
-        console.error(error);
-        alert('Could not read this JSON file. Please choose a valid measurements JSON export.');
-    }
-}
-
 
 // CSV Export
 async function exportCsv() {
@@ -1622,39 +1555,6 @@ async function importCsv(file) {
 
 // Data buttons
 // --------------------------------------------------
-
-exportButton.addEventListener(
-    'click',
-    async () => {
-        await exportData();
-    }
-);
-
-
-importButton.addEventListener(
-    'click',
-    () => {
-        importFile.click();
-    }
-);
-
-
-importFile.addEventListener(
-    'change',
-    async () => {
-
-        const file =
-            importFile.files[0];
-
-        if (!file) {
-            return;
-        }
-
-        await importData(file);
-
-        importFile.value = '';
-    }
-);
 
 
 exportCsvButton.addEventListener(

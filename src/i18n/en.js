@@ -24,9 +24,7 @@ export default {
 	turnedOn: 'On',
 	turnedOff: 'Off',
 
-    exportJSON: 'Export JSON',
     exportCSV: 'Export CSV',
-    importJSON: 'Import JSON',
     importCSV: 'Import CSV',
 
     trends: 'Trends',
@@ -37,6 +35,8 @@ export default {
     lastYear: 'Last year',
     allData: 'All data',
     customPeriod: 'Custom period',
+	forwardFill: 'Forward Fill',
+	from: 'from',
 	
 	enterAtLeastOne: 'Enter at least one measurement: weight or waist.',
 	invalidMeasurements: 'Measurements must be non-negative numbers.',
